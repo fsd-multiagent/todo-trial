@@ -20,4 +20,17 @@ describe("App", () => {
     expect(main).toContainElement(heading);
     expect(heading.closest(".card")).not.toBeNull();
   });
+
+  it("AC-6: the main landmark is the page container and holds exactly one card and one h1", () => {
+    render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    );
+
+    const main = screen.getByRole("main");
+    expect(main).toHaveClass("page");
+    expect(main.querySelectorAll(".card")).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
 });

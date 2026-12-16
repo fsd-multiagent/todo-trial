@@ -50,6 +50,18 @@ bans.push(
   ["window['fetch']", "export const r = window['fetch']('/x');"],
   ["el['innerHTML']", "document.body['innerHTML'] = 'x';"],
   ["window['localStorage']", "export const r = window['localStorage'];"],
+  // Global aliases of the same APIs (NFR-4.AC-3, NFR-5.AC-2).
+  ["globalThis.fetch", "export const r = globalThis.fetch('/x');"],
+  ["self.fetch", "export const r = self.fetch('/x');"],
+  ["new window.WebSocket", "export const r = new window.WebSocket('ws://x');"],
+  [
+    "new window.XMLHttpRequest",
+    "export const r = new window.XMLHttpRequest();",
+  ],
+  ["globalThis.localStorage", "export const r = globalThis.localStorage;"],
+  ["window.eval", "export const r = window.eval('1');"],
+  ["console.error", "console.error('x');"],
+  ["window.document.cookie", "export const r = window.document.cookie;"],
 );
 
 const BAN_RULES = new Set([

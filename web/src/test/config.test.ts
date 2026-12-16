@@ -28,6 +28,18 @@ describe("web/vite.config.ts", () => {
   });
 });
 
+describe("Vitest setup file", () => {
+  it("AC-7: one setup file under src/test/ is registered for all tests", () => {
+    expect(viteConfig.test?.setupFiles).toEqual(["src/test/setup.ts"]);
+  });
+
+  it("AC-7: the setup file registers the jest-dom matchers for Vitest", () => {
+    expect(read("src/test/setup.ts")).toMatch(
+      /^import "@testing-library\/jest-dom\/vitest";$/m,
+    );
+  });
+});
+
 describe("web/index.html and main.tsx", () => {
   const html = read("index.html");
 
@@ -103,6 +115,34 @@ describe("web/src/ui/app.css", () => {
   it("AC-6: uses the system font stack, no web fonts or remote URLs", () => {
     expect(css).toContain("font-family: var(--font-stack)");
     expect(css).not.toMatch(/@font-face|@import|url\(/);
+  });
+
+  const rule = (selector: string): string => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = new RegExp(`(?:^|\\n)${escaped}\\s*\\{([^}]*)\\}`).exec(css);
+    expect(match, selector).not.toBeNull();
+    return match?.[1] ?? "";
+  };
+
+  it("AC-6: .page is styled per {components.page-container}", () => {
+    const body = rule(".page");
+    expect(body).toMatch(/max-width:\s*var\(--spacing-content-max\);/);
+    expect(body).toMatch(/padding-inline:\s*var\(--spacing-4\);/);
+    expect(body).toMatch(/padding-block:\s*var\(--spacing-8\);/);
+    expect(body).toMatch(/background(-color)?:\s*var\(--color-page\);/);
+    expect(body).toMatch(/margin-inline:\s*auto;/);
+  });
+
+  it("AC-6: .card is styled per {components.card}", () => {
+    const body = rule(".card");
+    expect(body).toMatch(/background(-color)?:\s*var\(--color-surface\);/);
+    expect(body).toMatch(/border[^:]*:[^;]*var\(--color-divider\)/);
+    expect(body).toMatch(/border-radius:\s*var\(--rounded-md\);/);
+    expect(body).toMatch(/padding:\s*var\(--spacing-6\);/);
+  });
+
+  it("AC-6: the focus outline is not removed anywhere", () => {
+    expect(css).not.toMatch(/outline:\s*(none|0)\b/);
   });
 
   it("AC-6: focus-visible outline per {components.focus-indicator}", () => {
