@@ -1,0 +1,94 @@
+/* Design tokens from DESIGN.md (UX-DR1). Local CSS only, system fonts, no web fonts (AD-8). */
+:root {
+  /* colors */
+  --color-page: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-text: #1f2328;
+  --color-text-muted: #57606a;
+  --color-primary: #1d5fbf;
+  --color-primary-hover: #174c99;
+  --color-on-primary: #ffffff;
+  --color-focus-ring: #1d5fbf;
+  --color-control-border: #6e7781;
+  --color-divider: #d0d7de;
+  --color-error: #b3261e;
+  --color-error-surface: #fdecea;
+
+  /* typography */
+  --font-stack:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-title-size: 1.75rem;
+  --font-title-weight: 700;
+  --font-title-line-height: 1.2;
+  --font-body-size: 1rem;
+  --font-body-weight: 400;
+  --font-body-line-height: 1.5;
+  --font-label-size: 0.875rem;
+  --font-label-weight: 600;
+  --font-label-line-height: 1.4;
+  --font-small-size: 0.875rem;
+  --font-small-weight: 400;
+  --font-small-line-height: 1.4;
+
+  /* rounded */
+  --rounded-sm: 4px;
+  --rounded-md: 6px;
+
+  /* spacing */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-content-max: 40rem;
+  --spacing-target-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-stack);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line-height);
+}
+
+/* {components.page-container} */
+.page {
+  max-width: var(--spacing-content-max);
+  margin-inline: auto;
+  padding-inline: var(--spacing-4);
+  padding-block: var(--spacing-8);
+  background: var(--color-page);
+}
+
+/* {components.card} */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--rounded-md);
+  padding: var(--spacing-6);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line-height);
+}
+
+/* {components.focus-indicator} on every focusable control */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
