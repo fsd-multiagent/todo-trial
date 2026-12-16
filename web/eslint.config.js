@@ -41,6 +41,22 @@ markupSyntax.push({
     "MemberExpression[computed=true][property.value=/^(innerHTML|outerHTML|insertAdjacentHTML|write|writeln|cookie)$/]",
   message: "Markup sinks and cookies are banned (AD-7).",
 });
+// document.write/.writeln/.cookie reached through an alias such as window.document,
+// globalThis.document or self["document"]: no-restricted-properties only matches the
+// bare identifier `document`, so these selectors cover the member-expression forms.
+const DOCUMENT_SINKS = "/^(write|writeln|cookie)$/";
+markupSyntax.push(
+  {
+    selector: `MemberExpression[property.name=${DOCUMENT_SINKS}][object.type='MemberExpression'][object.property.name='document'][object.computed=false]`,
+    message:
+      "document.write, document.writeln and document.cookie are banned (AD-7, AD-4).",
+  },
+  {
+    selector: `MemberExpression[property.name=${DOCUMENT_SINKS}][object.type='MemberExpression'][object.property.value='document']`,
+    message:
+      "document.write, document.writeln and document.cookie are banned (AD-7, AD-4).",
+  },
+);
 
 // AD-1: only web/src/storage/ names localStorage.
 const localStorageSyntax = [

@@ -62,6 +62,9 @@ bans.push(
   ["window.eval", "export const r = window.eval('1');"],
   ["console.error", "console.error('x');"],
   ["window.document.cookie", "export const r = window.document.cookie;"],
+  ["window.document.write", "window.document.write('x');"],
+  ["globalThis.document.writeln", "globalThis.document.writeln('x');"],
+  ["self['document'].cookie", "export const r = self['document'].cookie;"],
 );
 
 const BAN_RULES = new Set([

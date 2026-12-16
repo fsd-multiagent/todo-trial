@@ -33,34 +33,42 @@ function run(bin: string, args: string[]) {
 }
 
 describe("AD-12 npm scripts on the committed tree", () => {
-  it("AC-2: build (vite build) exits 0 and emits index.html", () => {
-    const { status, output } = run("vite/bin/vite.js", [
-      "build",
-      "--outDir",
-      outDir,
-      "--emptyOutDir",
-      "--logLevel",
-      "error",
-    ]);
-    expect(status, output).toBe(0);
-    expect(existsSync(join(outDir, "index.html"))).toBe(true);
-  });
+  it(
+    "AC-2: build (vite build) exits 0 and emits index.html",
+    { timeout: 180_000 },
+    () => {
+      const { status, output } = run("vite/bin/vite.js", [
+        "build",
+        "--outDir",
+        outDir,
+        "--emptyOutDir",
+        "--logLevel",
+        "error",
+      ]);
+      expect(status, output).toBe(0);
+      expect(existsSync(join(outDir, "index.html"))).toBe(true);
+    },
+  );
 
-  it("AC-2: typecheck (tsc --noEmit) exits 0", () => {
+  it("AC-2: typecheck (tsc --noEmit) exits 0", { timeout: 180_000 }, () => {
     const { status, output } = run("typescript/bin/tsc", ["--noEmit"]);
     expect(status, output).toBe(0);
   });
 
-  it("AC-2: lint (eslint .) exits 0", () => {
+  it("AC-2: lint (eslint .) exits 0", { timeout: 180_000 }, () => {
     const { status, output } = run("eslint/bin/eslint.js", ["."]);
     expect(status, output).toBe(0);
   });
 
-  it("AC-2: format:check (prettier --check .) exits 0", () => {
-    const { status, output } = run("prettier/bin/prettier.cjs", [
-      "--check",
-      ".",
-    ]);
-    expect(status, output).toBe(0);
-  });
+  it(
+    "AC-2: format:check (prettier --check .) exits 0",
+    { timeout: 180_000 },
+    () => {
+      const { status, output } = run("prettier/bin/prettier.cjs", [
+        "--check",
+        ".",
+      ]);
+      expect(status, output).toBe(0);
+    },
+  );
 });

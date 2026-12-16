@@ -144,3 +144,9 @@ Lint-rule tests use `new ESLint({ cwd: webDir })` and `lintText(code, { filePath
 - **Follow-up review recommended:** false (no high; patched mediums are test/rule tightening verified by the suite).
 - **Verification:** from repo root `npm --prefix web ci`, then `run build`, `typecheck`, `lint`, `format:check`, `test` — all exit 0; 55 tests pass.
 - **Residual risks:** packages fetched from the public npm registry (dev tooling, not a product external system); jsdom pinned to 29.1.1 so all Node 24.x satisfy its engines; web commands not yet in gates/CI (owner PR).
+
+### Round 2 (review fix)
+
+- **CR-1 (AC-4, blocker):** `no-restricted-properties` only matched the bare identifier `document`, so `window.document.write`, `globalThis.document.writeln` and `self['document'].cookie` passed lint. Added two `no-restricted-syntax` selectors in `web/eslint.config.js` that match `.write`/`.writeln`/`.cookie` on any member expression whose property is `document` (dotted or computed string). Added lint-rule test cases for those three aliases in `web/src/test/lintRules.test.ts`.
+- **CL-1 (T-8):** the AC-2 toolchain tests in `web/src/test/toolchain.test.ts` now have a 180 s per-test timeout, so a slow build is not reported as a timeout.
+- **Verification:** `npm --prefix web run lint`, `typecheck`, `format:check`, `test` all exit 0; 101 tests pass.
