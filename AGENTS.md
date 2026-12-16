@@ -1,13 +1,11 @@
 # AGENTS.md
 
-<!-- TEMPLATE: replace the "Product" section and add the product's paths under "Where things are" as
-the stack appears. Keep this file under about 200 lines; every agent reads it on every step. -->
-
 ## Product
 
-TEMPLATE: one paragraph on what the product is, for whom, and its stack once chosen. The full spec is
-`docs/initial-spec.md`; BMAD outputs go to `_bmad-output/`. When a product question is ambiguous,
-choose the simplest option that meets the spec.
+Todo Trial: a one-page to-do list in the browser (add, complete, delete, kept in `localStorage`), built
+to trial the agent team. React + TypeScript + Vite in `web/`, no server, runs locally only. The full
+spec is `docs/initial-spec.md`; BMAD outputs go to `_bmad-output/`. When a product question is
+ambiguous, choose the simplest option that meets the spec.
 
 ## Policy
 

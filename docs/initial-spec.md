@@ -1,59 +1,70 @@
-# Initial spec: TEMPLATE product name
+# Initial spec: Todo Trial
 
-<!-- TEMPLATE: this is the main input of the whole run. Stage 1 (Pompiliu (Analyst)) starts from it.
-Write constraints first: what must never happen matters more to the agents than nice-to-haves.
-Keep it short (2–5 pages). Delete these comments when done. -->
-
-- **Owner:** your name
-- **Version:** v1, YYYY-MM-DD
+- **Owner:** the repository owner
+- **Version:** v1, 2026-12-16
 
 ## 1. Context
 
-Why this product exists, and what it is for (a real product, a demo, a learning project). If it is a demo, say so: agents then choose the simplest option that keeps the demo working.
+A trial of an automated agent team. The product is deliberately tiny: a one-page to-do list that runs in the browser. It is a demo: when a product question is ambiguous, choose the simplest option that keeps the demo working.
 
 ## 2. Problem and value
 
-The problem, for whom, and what changes when it is solved.
+One person wants a quick list of things to do on one computer, without an account or a server.
 
 ## 3. Users
 
-Who uses it, and how many. Say whether there are accounts.
+One user at a time, on their own browser. No accounts, no sign-in.
 
 ## 4. External systems
 
-Every service, API or site the product will contact, with what it is used for. Each one also needs a row in `docs/source-register.md`, which only you approve. Write "none" if there are none.
+None. The app contacts no external service, API or site at runtime.
 
 ## 5. User journeys
 
-The main journeys, step by step. Number them (UJ-1, UJ-2, …): the PRD and the end-to-end tests refer to them.
+- **UJ-1 Add:** the user types a task and presses Enter or the Add button; it appears at the bottom of the list.
+- **UJ-2 Complete:** the user ticks a task; it shows as done (struck through). Unticking makes it open again.
+- **UJ-3 Delete:** the user deletes a task; it disappears.
+- **UJ-4 Keep:** the user reloads the page; the list is unchanged.
 
 ## 6. Functional requirements
 
-What the product must do. Number them (F-1, F-2, …).
+- **F-1** Add a task with a non-empty title of at most 200 characters, after trimming spaces. An empty or too long title shows an error message and adds nothing.
+- **F-2** Show all tasks in the order they were added, each with its title, a done checkbox and a delete button.
+- **F-3** Toggle a task between open and done.
+- **F-4** Delete a task.
+- **F-5** Show how many tasks are still open, for example "2 tasks left".
+- **F-6** Keep the list in the browser's `localStorage`, so it survives a reload. If stored data cannot be read, start with an empty list instead of failing.
 
 ## 7. Non-functional requirements
 
-Performance, availability, accessibility (for example WCAG 2.2 AA), privacy, browsers and devices.
+- Works in the current Chrome, Firefox and Safari.
+- Accessibility: WCAG 2.2 AA basics: labelled input, full keyboard use, visible focus, the error message announced to screen readers.
+- Loads in under 1 second on a laptop.
 
 ## 8. Constraints and limits
 
-What must never happen: data the product may not store, limits on calling external systems, legal or licence limits, a budget ceiling.
+- No server, no database, no network calls at runtime.
+- No personal data beyond the task titles the user types, and those stay in the browser.
+- Keep dependencies few and pinned.
 
 ## 9. Out of scope
 
-What the agents must not build, even if it seems useful.
+Accounts, sync between devices, due dates, priorities, editing a task's title, filters, drag-and-drop reordering, dark mode, deployment to a public host.
 
 ## 10. Technical decisions already made
 
-Stack, hosting target and tools you have already chosen. Everything not listed here is decided by Loredan (Architect) at stage 4.
+- A single-page web app: React with TypeScript, built with Vite, in the folder `web/`.
+- Tests: Vitest with Testing Library for unit and component tests; one Playwright end-to-end test for UJ-1 to UJ-4.
+- Node 24, npm.
+- No infrastructure stage: the app runs locally only (`npm run dev`).
 
 ## 11. Open questions
 
-Questions you want the PRD and the architecture to answer explicitly.
+None.
 
 ## 12. Success criteria
 
-How you will know it works: a demo script, measurable targets.
+The four user journeys work in the browser, and the test commands pass.
 
 Keep this requirement, so the agents tell you how to see the app:
 

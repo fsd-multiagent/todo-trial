@@ -2,10 +2,10 @@
 # scripts/init_project.py puts your login here. It takes effect only if "Require review from Code Owners" is
 # turned on in the ruleset for main. Turning it on stops auto-merge for every agent PR that
 # touches these paths until the owner approves it.
-/.github/CODEOWNERS @your-github-login
-/.github/workflows/ @your-github-login
-/AGENTS.md @your-github-login
-/CLAUDE.md @your-github-login
-/.claude/ @your-github-login
-/sdlc/ @your-github-login
-/orchestrator/ @your-github-login
+/.github/CODEOWNERS @aserban-dev
+/.github/workflows/ @aserban-dev
+/AGENTS.md @aserban-dev
+/CLAUDE.md @aserban-dev
+/.claude/ @aserban-dev
+/sdlc/ @aserban-dev
+/orchestrator/ @aserban-dev

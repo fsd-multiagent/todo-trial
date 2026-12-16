@@ -13,7 +13,7 @@
 [core]
 user_name = "BMad"
 communication_language = "English"
-project_name = "my-app"
+project_name = "todo-trial"
 document_output_language = "English"
 output_folder = "{project-root}/_bmad-output"
 

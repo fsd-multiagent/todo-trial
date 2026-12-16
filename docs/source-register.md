@@ -1,6 +1,6 @@
 # Source register
 
-- **Owner:** TEMPLATE: your name (the only person who approves an external system)
+- **Owner:** the repository owner (the only person who approves an external system)
 - **Maintained by:** Aglaia (Knowledge Keeper), who changes facts only; rows drafted by Veronel (Security & Compliance)
 - **Read by:** the guard hook (`.claude/hooks/guard.py`, rule G4), Zamolxe (Orchestrator) when it decides which stories may run, and Veronel (Security & Compliance) at stages 3, 4 and 7
 

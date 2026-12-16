@@ -27,14 +27,14 @@
 
 settings:
   # TEMPLATE: the product's name, written into sprint-status.yaml.
-  project: my-app
+  project: todo-trial
   max_rounds: 3
-  max_parallel: 3
+  max_parallel: 1
   timeout_min: 30
   ci_timeout_min: 30
   serial_paths: [api/openapi.yaml]
   # Set by the owner, 2026-11-18 (plan §6). There is no default; removing it is a load error.
-  run_budget_usd: 500
+  run_budget_usd: 100
   # Unset: the CLI default model and effort (AD-7).
   default_model: null
   default_effort: null
@@ -89,7 +89,7 @@ settings:
   # author, its last editor and, for a factory story, whoever applied the `factory` label. A
   # factory story may change protected and review paths; its PR is labelled owner-review and the
   # run ends `awaiting_owner` (exit 2) until the owner merges or closes it.
-  owners: [your-github-login]  # TEMPLATE: replace with your GitHub login(s)
+  owners: [aserban-dev]
 
 stages:
   - id: analysis
@@ -231,30 +231,6 @@ stages:
       - {id: ci_green, kind: script, script: ci_green}
       - {id: merge_pr, kind: script, script: merge_pr}
     gate: ci_green
-
-  - id: infra
-    title: "6. Infrastructure: Pacala (DevOps)"
-    entry: [full]
-    needs: [planning-pr]
-    branch: "infra/{run_id}"
-    budget_usd: 3
-    steps:
-      - id: devops
-        kind: agent
-        agent: devops-release
-        agent_role: "Pacala (DevOps)"
-        prompt: infra
-        tools: [Read, Grep, Glob, Edit, Write, Bash]
-        inputs: [_bmad-output/planning-artifacts/architecture/, docs/standards/infrastructure.md]
-        writes: true
-      - {id: terraform_plan, kind: script, script: terraform_plan}
-      # The infra branch merges through its own PR; the human terraform apply stays outside the run.
-      - {id: open_pr, kind: script, script: open_pr}
-      - {id: ci_green, kind: script, script: ci_green}
-      - {id: merge_pr, kind: script, script: merge_pr}
-    gate:
-      - {kind: terraform_plan, steps: [terraform_plan]}
-      - {kind: ci_green, steps: [open_pr, ci_green, merge_pr]}
 
   - id: build
     title: "7. Build: Marghioala (Developer), Eufrosina (QA), Filofteia (Code Reviewer), Veronel (Security & Compliance)"

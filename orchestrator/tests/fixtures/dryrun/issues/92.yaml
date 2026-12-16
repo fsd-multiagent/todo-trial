@@ -1,6 +1,6 @@
 # A stub issue that must be refused (AD-27): labelled factory by a stranger.
 title: Factory by a stranger
-author: your-github-login
+author: aserban-dev
 state: OPEN
 labels: [factory]
 last_edited_at: null

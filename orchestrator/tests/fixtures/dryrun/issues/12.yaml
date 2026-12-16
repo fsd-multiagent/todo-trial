@@ -4,13 +4,13 @@
 # {"pr_states": {"<pr>": "MERGED"}} to <runs dir>/fake-gh.json, then run any sdlc command
 # that takes the lock, for example `sdlc --runs-dir <runs dir> resume <run id>`.
 title: Tune the QA prompt
-author: your-github-login
+author: aserban-dev
 state: OPEN
 labels: [factory]
 last_edited_at: null
 editor: null
 timeline:
-  - {id: "9001", event: labeled, label: factory, actor: your-github-login}
+  - {id: "9001", event: labeled, label: factory, actor: aserban-dev}
 body: |
   Eufrosina (QA) should name the acceptance criterion in every test.
 

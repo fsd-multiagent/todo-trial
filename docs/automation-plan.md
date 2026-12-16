@@ -8,7 +8,7 @@ This file describes the automated SDLC: the stages, the agents, the orchestrator
 |---|---|
 | O1 | **A custom orchestrator**, Zamolxe (Orchestrator), drives the stages. BMAD skills are the agents' workflows. |
 | O2 | **No human approval gates between stages.** The orchestrator checks every gate. A human acts only at the points in §6. |
-| D1… | TEMPLATE: the product decisions that frame the work (scope, target platform, what is out of scope). |
+| D1 | Product scope is `docs/initial-spec.md` v1: a one-page to-do app, local only, no external systems, no infrastructure stage. |
 
 ## 2. The stages
 
