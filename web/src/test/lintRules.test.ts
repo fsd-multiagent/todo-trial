@@ -65,6 +65,9 @@ bans.push(
   ["window.document.write", "window.document.write('x');"],
   ["globalThis.document.writeln", "globalThis.document.writeln('x');"],
   ["self['document'].cookie", "export const r = self['document'].cookie;"],
+  ["window.document['cookie']", "export const r = window.document['cookie'];"],
+  ["globalThis.document?.write", "globalThis.document?.write('x');"],
+  ["window.document.cookie assignment", "window.document.cookie = 'a=b';"],
 );
 
 const BAN_RULES = new Set([
@@ -111,6 +114,14 @@ describe("eslint.config.js bans", () => {
       "}",
     ].join("\n");
     expect(await errorRules(code, "src/storage/taskStorage.ts")).toEqual([]);
+  });
+
+  it("AC-4: .write on a non-document object in src/ui/ is allowed", async () => {
+    const code = [
+      "const stream = { write: (s: string) => s };",
+      "export const r = stream.write('x');",
+    ].join("\n");
+    expect(await errorRules(code, "src/ui/x.ts")).toEqual([]);
   });
 
   it("AC-4: a clean ui/ component passes", async () => {
