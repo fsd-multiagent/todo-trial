@@ -61,6 +61,12 @@ ambiguous, choose the simplest option that meets the spec.
   ```yaml sdlc-commands
   tests:
     - uv run --directory orchestrator pytest -q
+    - npm --prefix web ci
+    - npm --prefix web run lint
+    - npm --prefix web run typecheck
+    - npm --prefix web run format:check
+    - npm --prefix web test
+    - npm --prefix web run build
   terraform_plan:
     - terraform -chdir=infra fmt -check -recursive
     - terraform -chdir=infra init -backend=false -input=false
